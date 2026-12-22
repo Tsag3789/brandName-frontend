@@ -10,7 +10,7 @@ import { apiFetch } from ".";
 
 
 export async function getCart(
-): Promise<CartItem[]> {
+){
 
     const result = await apiFetch("/cart");
 
@@ -18,7 +18,7 @@ export async function getCart(
         throw new ApiError(result.status);
     }
 
-    const data: dataResponse = await result.json();
+    const data = await result.json();
 
     console.log(data.cart)
 

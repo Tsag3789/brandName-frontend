@@ -1,6 +1,7 @@
 import { ApiError } from "@/api/client";
 import { ProductCardType } from "@/types/product/product";
 import { SearchFilters } from "@/types/search/search";
+import { API_URL } from "@/config/api";
 
 export default async function search(
     filters: SearchFilters,
@@ -35,8 +36,7 @@ export default async function search(
     console.log(`params -> ${params.toString()}`)
 
 
-    console.log(`URL : http://localhost:4000/products/search?${params.toString()}`)
-    const result = await fetch(`http://localhost:4000/products/search?${params.toString()}`)
+    const result = await fetch(`${API_URL}/products/search?${params.toString()}`)
 
 
 

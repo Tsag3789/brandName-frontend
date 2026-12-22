@@ -1,11 +1,12 @@
 import "server-only";
 import { cacheLife } from "next/cache";
+import { API_URL } from "@/config/api";
 
 export async function getBrands() {
     "use cache";
     cacheLife("hours");
 
-    const result = await fetch("http://localhost:4000/brands");
+    const result = await fetch(`${API_URL}/brands`);
 
     if (!result.ok) throw new Error("Failed to fetch brands");
 

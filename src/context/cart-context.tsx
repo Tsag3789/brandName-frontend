@@ -46,7 +46,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
                 if (isAuthenticated) {
                     // Authenticated user: fetch backend cart
-                    const backendCart = await getCart();
+                    const backendCart : BackendCartItem[] = await getCart();
                     
                     console.log(`Backend cart : ${backendCart}`)
 
@@ -67,7 +67,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
                         console.log(`backendCart's item : ${item}`)
                         map.set(
                             item.product_id,
-                            (map.get(item.id) ?? 0) + item.quantity,
+                            (map.get(item.product_id) ?? 0) + item.quantity,
                         );
                     }
 

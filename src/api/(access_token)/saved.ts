@@ -1,7 +1,7 @@
 import { ApiError } from "../client";
 import { ProductCardType } from "@/types/product/product";
 import { apiFetch } from ".";
-
+import { API_URL } from "@/config/api";
 
 export async function getSaved(){
     const result = await apiFetch("/saved")
@@ -29,7 +29,7 @@ export async function getProductCards(ids : Set<string>) : Promise<ProductCardTy
         ids : array_of_ids.join(',')
     })
 
-    const result = await fetch(`http://localhost:4000/products/by-ids?${query.toString()}`)
+    const result = await fetch(`${API_URL}/products/by-ids?${query.toString()}`)
 
     if (!result.ok){
         throw new ApiError(result.status)

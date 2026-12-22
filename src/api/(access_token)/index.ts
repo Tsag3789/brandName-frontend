@@ -1,5 +1,4 @@
-const API_URL = "http://localhost:4000";
-
+import { API_URL } from "@/config/api";
 let refreshPromise: Promise<boolean> | null = null;
 
 async function refreshSession(): Promise<boolean> {

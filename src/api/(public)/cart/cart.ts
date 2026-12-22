@@ -1,6 +1,6 @@
 import { ApiError } from "@/api/client";
 import { CartProduct, ProductOfCartType } from "@/types/cart/cart";
-
+import { API_URL } from "@/config/api";
 type GetProductsResponse = {
     products: ProductOfCartType[];
 };
@@ -20,7 +20,7 @@ export async function getProductCards(
     console.log(`ids : ${ids}`)
 
     const result = await fetch(
-        `http://localhost:4000/products/by-ids/cart?${query.toString()}`
+        `${API_URL}/products/by-ids/cart?${query.toString()}`
     );
 
     if (!result.ok) {

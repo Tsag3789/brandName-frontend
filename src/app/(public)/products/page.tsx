@@ -1,3 +1,5 @@
+export const instant = false;
+
 import { Categories } from "@/components/category/category";
 import getCategories from "@/api/(public)/categories";
 import { CategoryType } from "@/types/category/category";

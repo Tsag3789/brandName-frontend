@@ -1,5 +1,7 @@
+import { API_URL } from "@/config/api";
+
 export default async function logout() {
-    const response = await fetch("http://localhost:4000/auth/logout", {
+    const response = await fetch(`${API_URL}/auth/logout`, {
         method: "DELETE",
         credentials: "include",
     });

@@ -1,7 +1,7 @@
-
+import { API_URL } from "@/config/api";
 
 export async function otp(email: string) {
-    const result = await fetch("http://localhost:4000/auth", {
+    const result = await fetch(`${API_URL}/auth`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -19,7 +19,7 @@ export async function otp(email: string) {
 }
 
 export async function verifyOtp(email : string , code : string){
-    const result = await fetch("http://localhost:4000/auth/verify" , {
+    const result = await fetch(`${API_URL}/auth/verify` , {
         method : "POST",
         headers : {
             "Content-Type" : "application/json",

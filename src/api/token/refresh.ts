@@ -1,10 +1,10 @@
-
+import { API_URL } from "@/config/api";
 
 export async function refreshToken(
     signal?: AbortSignal,
 ) {
     try {
-        const res = await fetch("http://localhost:4000/auth/refresh", {
+        const res = await fetch(`${API_URL}/auth/refresh`, {
             method: "POST",
             credentials: "include",
             signal,

@@ -1,4 +1,5 @@
 import { ApiError } from "../client";
+import { API_URL } from "@/config/api";
 
 type Category = {
     id: number;
@@ -16,7 +17,7 @@ export default async function getCategories(): Promise<Category[]> {
 
     cacheLife("hours");
 
-    const result = await fetch("http://localhost:4000/category");
+    const result = await fetch(`${API_URL}/category`);
 
     if (!result.ok) {
         throw new ApiError(result.status);

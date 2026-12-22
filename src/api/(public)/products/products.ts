@@ -1,12 +1,13 @@
 import { ApiError } from "../../client";
 import { ProductCardType } from "@/types/product/product";
+import { API_URL } from "@/config/api";
 
 type GetProductsResponse = {
     products: ProductCardType[];
 };
 
 export async function getProducts(): Promise<ProductCardType[]> {
-    const result = await fetch("http://localhost:4000/products");
+    const result = await fetch(`${API_URL}/products`);
 
     if (!result.ok) {
         throw new ApiError(result.status);
@@ -17,8 +18,6 @@ export async function getProducts(): Promise<ProductCardType[]> {
     return data.products;
 }
 
-
-
 export async function getProductsByCategory(
     category_id: number,
 ): Promise<ProductCardType[]> {
@@ -28,7 +27,7 @@ export async function getProductsByCategory(
     });
 
     const result = await fetch(
-        `http://localhost:4000/products/by-category?${params.toString()}`
+        `${API_URL}/products/by-category?${params.toString()}`
     );
 
     if (!result.ok) {
@@ -48,7 +47,7 @@ export async function getTopProducts(limit?: number) {
     }
 
     const result = await fetch(
-        `http://localhost:4000/products/top?${params.toString()}`
+        `${API_URL}/products/top?${params.toString()}`
     );
 
     if (!result.ok) {
@@ -58,7 +57,7 @@ export async function getTopProducts(limit?: number) {
     return result.json();
 }
 
-export async function getRecent(limit? : number){
+export async function getRecent(limit?: number){
     const params = new URLSearchParams();
 
     if (limit !== undefined) {
@@ -66,7 +65,7 @@ export async function getRecent(limit? : number){
     }
 
     const result = await fetch(
-        `http://localhost:4000/products/recent?${params.toString()}`
+        `${API_URL}/products/recent?${params.toString()}`
     );
 
     if (!result.ok) {
@@ -76,16 +75,16 @@ export async function getRecent(limit? : number){
     return result.json();
 }
 
-export async function similiars(category_id : number , brand_id : number , excludeId : string){
+export async function similiars(category_id: number, brand_id: number, excludeId: string){
     const params = new URLSearchParams({
 
     })
 
-    params.set('category' , category_id.toString())
-    params.set('brand' , brand_id.toString())
-    params.set('excludeId' , excludeId)
+    params.set('category', category_id.toString())
+    params.set('brand', brand_id.toString())
+    params.set('excludeId', excludeId)
 
-    const result = await fetch(`http://localhost:4000/products/similiars?${params.toString()}`)
+    const result = await fetch(`${API_URL}/products/similiars?${params.toString()}`)
 
     if (!result.ok) {
         throw new ApiError(result.status);
@@ -93,5 +92,4 @@ export async function similiars(category_id : number , brand_id : number , exclu
 
     const products = await result.json()
     return products
-
 }

@@ -1,5 +1,5 @@
 import { ApiError } from "@/api/client"
-
+import { API_URL } from "@/config/api";
 type ProductType = {
     id: string;
     name: string;
@@ -36,7 +36,7 @@ type GetProductResponse = {
 
 export async function findProductById(id : string) : Promise<ProductType | null> {
 
-    const result = await fetch(`http://localhost:4000/products/${id}`)
+    const result = await fetch(`${API_URL}/products/${id}`)
 
     if (!result.ok){
         throw new ApiError(result.status)
