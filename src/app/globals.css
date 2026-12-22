@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@utility carousel-text-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 15%,
+    black 85%,
+    transparent 100%
+  );
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-background: #FCFCFC;
+  --color-foreground: #171717;
+
+  --color-text-grey : #707070;
+  --color-custom-grey: #E1E4E8;
+
+  --font-sans: var(--font-inter);
+
+
+  --shadow-nav : 0 0 1rem rgba(0 , 0 , 0 , 0.25);
+
+
+  --shadow-product: 0 0 12px rgba(0, 0, 0, 0.08);
+
+  --color-black-hover : #2a2a2a;
+  --color-white-hover : #F2F4F5/10
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes slideFromBottom {
+  from {
+    transform : translateY(1000%)
+  }
+  to {
+    transform : translateY(0)
+  }
+}
+@keyframes slideFromLeft {
+  from {
+    transform : translateX(-100%)
+  }
+  to {
+    transform : translateX(0)
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to{
+    opacity: 1;
+  }
 }
+
+body{
+  box-sizing: border-box;
+}
+
+
+
+
+
+
