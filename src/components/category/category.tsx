@@ -3,6 +3,7 @@ import Image from "next/image";
 import CategoryCard from "./card/category";
 import Slider from "./slider/slider";
 import { CategoryType } from "@/types/category/category";
+import { BASE_URL } from "@/config/url";
 
 export default function Category({
     category,
@@ -59,7 +60,7 @@ export function Categories({
 
 export function CategoryName({ category }: { category: string }) {
     return (
-        <Link href="http://localhost:3000/products" className="flex gap-2 items-center">
+        <Link href={`${BASE_URL}/products`} className="flex gap-2 items-center">
             <h2 className="font-semibold">{category}</h2>
             <span className="rounded-[50%] w-4 h-4 items-center bg-custom-grey">
                 <Image

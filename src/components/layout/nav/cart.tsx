@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCart } from "@/context/cart-context";
-
+import { BASE_URL } from "@/config/url";
 export default function Cart() {
     const {cart} = useCart()
     let productsOfCart = 0;
@@ -59,7 +59,7 @@ export default function Cart() {
                 <p className="text-xs">Сагс</p>
             </span>
             <Link
-                href="http://localhost:3000/cart"
+                href={`${BASE_URL}/cart`}
                 className={`${productsOfCart > 0 && `w-full flex items-center gap-1.5 p-2 rounded-2xl bg-black`}`}
             >
                 <svg

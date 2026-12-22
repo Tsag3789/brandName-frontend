@@ -6,7 +6,7 @@ import Remove from "./remove";
 import Count from "./count";
 import Save from "./save";
 import formatPriceWithTugrug from "@/utils/formatPrice";
-
+import { BASE_URL } from "@/config/url";
 import { CartProduct } from "@/types/cart/cart";
 
 export type ProductType = CartProduct & {
@@ -27,19 +27,19 @@ export default function Product({
     const saled_price = ((100 - sale_by_percent) * price) / 100;
     return (
         <div className="flex w-full gap-2 ">
-            <Link href={`http://localhost:3000/products/${id}`}>
+            <Link href={`${BASE_URL}/products/${id}`}>
                 <Image src={img} alt="product image" width={115} height={115} className="rounded-sm h-auto" unoptimized />
             </Link>
             <div className="w-full">
                 <div className="flex justify-between w-full">
-                    <Link href={`http://localhost:3000/products/${id}`}>
+                    <Link href={`${BASE_URL}/products/${id}`}>
                         <p className="font-medium text-[12px] text-text-grey ">
                             {brand_name}
                         </p>
                     </Link>
                     <Remove id={id} setProducts={setProducts} />
                 </div>
-                <Link href={`http://localhost:3000/products/${id}`}>
+                <Link href={`${BASE_URL}/products/${id}`}>
                     <h1 className="font-bold text-[14px] mb-4">
                         {name}
                     </h1>

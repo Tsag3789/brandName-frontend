@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { BASE_URL } from "@/config/url";
 
 export default function MyOrders() {
     return (
-        <Link href="http://localhost:3000/orders" className="transition-shadows cursor-pointer duration-300 shadow-product group border border-custom-grey flex items-center justify-center gap-3 h-12 px-3 rounded-lg hover:bg-gray-50 transition-colors">
+        <Link href={`${BASE_URL}/orders`} className="transition-shadows cursor-pointer duration-300 shadow-product group border border-custom-grey flex items-center justify-center gap-3 h-12 px-3 rounded-lg hover:bg-gray-50 transition-colors">
             <div className=" bg-custom-grey rounded-full size-9 flex items-center justify-center shrink-0">
                 
                 <svg

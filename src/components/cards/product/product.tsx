@@ -3,7 +3,7 @@ import Img from "./img";
 import Infos from "./infos";
 import AddToCart from "./addToCart";
 import { ProductCardType } from "@/types/product/product";
-
+import { BASE_URL } from "@/config/url";
 
 
 export default function ProductCard({
@@ -19,7 +19,7 @@ export default function ProductCard({
 }: ProductCardType) {
     return (
         <div className="w-38 md:w-48">
-            <Link href={`http://localhost:3000/products/${id}`} className="group flex flex-col w-38 overflow-hidden gap-1 md:w-48" >
+            <Link href={`${BASE_URL}/products/${id}`} className="group flex flex-col w-38 overflow-hidden gap-1 md:w-48" >
                     <Img image={image_url} salePercent={sale_by_percent} id = {id}  />
                     <Infos
                         brand={brand_name}

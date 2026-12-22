@@ -5,6 +5,7 @@ import Search from "../search";
 import Cart from "./cart";
 import { CategoryType } from "@/types/category/category";
 import getCategories from "@/api/(public)/categories";
+import { BASE_URL } from "@/config/url";
 
 
 const home = "/nav/home.svg";
@@ -34,18 +35,18 @@ export default async function Navbar() {
                     lg:rounded-tr-3xl
                     lg:rounded-br-3xl
                     lg:justify-between
-        
-                    
-                    
+
+
+
                 "
             >
-                <Link href="http://localhost:3000/" className="">
+                <Link href={`${BASE_URL}/`} className="">
                     <Image src={logo} alt="logo" width={50} height={50} className="hidden transition-transform duration-300 hover:scale-110 lg:block" />
                 </Link>
                 <div className="flex w-full -translate-x-5 justify-evenly items-center lg:flex-col lg:justify-center lg:gap-10 lg:translate-none">
                     <span className="relative group transition-all duration-300">
                         <span className="
-                            
+
                                 absolute
                                 border
                                 border-custom-grey
@@ -63,14 +64,14 @@ export default async function Navbar() {
                             ">
                                 <p className="text-xs">Нүүр</p>
                         </span>
-                        <Link href="http://localhost:3000/">
+                        <Link href={`${BASE_URL}/`}>
                         <Image src={home} alt="home" width={32} height={32} className="transition-transform duration-300 group-hover:scale-110" />
                         </Link>
                     </span>
 
                     <span className="relative group transition-all duration-300">
                         <span className="
-                            
+
                                 absolute
                                 border
                                 border-custom-grey
@@ -88,17 +89,17 @@ export default async function Navbar() {
                             ">
                                 <p className="text-xs">Хадгалагдсан</p>
                         </span>
-                        <Link href="http://localhost:3000/saved">
+                        <Link href={`${BASE_URL}/saved`}>
                             <Save type="nav" />
                         </Link>
                     </span>
-                    
+
                     <Cart />
 
-                    
-                    
+
+
                     <Search categories = {categories} />
-                    
+
 
                     <span className="relative group transition-all duration-300">
                         <span className="
@@ -119,7 +120,7 @@ export default async function Navbar() {
                             ">
                                 <p className="text-xs">Бүгд</p>
                         </span>
-                        <Link href="http://localhost:3000/products">
+                        <Link href={`${BASE_URL}/products`}>
                             <Image
                                 src={shampoo}
                                 alt="all products"
@@ -129,9 +130,9 @@ export default async function Navbar() {
                             />
                         </Link>
                     </span>
-                
 
-                
+
+
                     <span className="relative group transition-all duration-300 lg:hidden">
                         <span className="
                                 absolute
@@ -151,7 +152,7 @@ export default async function Navbar() {
                             ">
                                 <p className="text-xs">Би</p>
                         </span>
-                        <Link href="http://localhost:3000/account">
+                        <Link href={`${BASE_URL}/account`}>
                             <Image src={profile} alt="profile" width={32} height={32} className="transition-transform duration-300 group-hover:scale-110"/>
                         </Link>
                     </span>
@@ -175,11 +176,11 @@ export default async function Navbar() {
                             ">
                                 <p className="text-xs">Би</p>
                         </span>
-                        <Link href="http://localhost:3000/account">
+                        <Link href={`${BASE_URL}/account`}>
                             <Image src={profile} alt="profile" width={32} height={32} className="transition-transform duration-300 group-hover:scale-110"/>
                         </Link>
                 </span>
-                
+
             </nav>
         </header>
     );

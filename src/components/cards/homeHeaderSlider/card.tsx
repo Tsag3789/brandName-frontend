@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-
+import { BASE_URL } from "@/config/url";
 export default function Card({
     id,
     name,
@@ -11,7 +11,7 @@ export default function Card({
     img: string;
 }) {
     return (
-        <Link href={`http://localhost:3000/category/${id}`} className="flex h-10 items-center gap-2">
+        <Link href={`${BASE_URL}/category/${id}`} className="flex h-10 items-center gap-2">
             <Image
                 src={img ?? "/products/lip care.jpg"}
                 alt="img of category"
